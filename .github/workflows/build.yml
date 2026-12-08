@@ -12,7 +12,7 @@ jobs:
     runs-on: blacksmith-2vcpu-windows-2025
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Get ZLIB
         run: |
@@ -34,7 +34,7 @@ jobs:
         run: cmake --build build --config Release
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: windows-latest-binaries
           path: |
@@ -50,7 +50,7 @@ jobs:
     runs-on: ${{ fromJSON('{"ubuntu-latest":"blacksmith-2vcpu-ubuntu-2404","macos-latest":"blacksmith-6vcpu-macos-latest"}')[matrix.os] }}
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Build
         run: |
@@ -58,7 +58,7 @@ jobs:
           cmake --build build --config Release
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ matrix.os }}-binaries
           path: |
